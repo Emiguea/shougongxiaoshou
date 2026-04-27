@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}个人中心 - 传统手工艺品商城{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4"><i class="bi bi-person-circle"></i> 个人中心</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        {% if user.profile.avatar %}
+                        <img src="{{ user.profile.avatar.url }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;" alt="头像">
+                        {% else %}
+                        <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                            <i class="bi bi-person display-1 text-muted"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <h5 class="mb-1">{{ user.username }}</h5>
+                    <p class="text-muted mb-0">
+                        {% if user.profile.is_seller %}
+                        <span class="badge bg-primary">卖家账号</span>
+                        {% else %}
+                        <span class="badge bg-secondary">买家账号</span>
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'users:profile' %}" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-person"></i> 个人资料
+                    </a>
+                    <a href="{% url 'orders:order_list' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-receipt"></i> 我的订单
+                    </a>
+                    {% if user.profile.is_seller %}
+                    <a href="/admin/" class="list-group-item list-group-item-action">
+                        <i class="bi bi-gear"></i> 卖家后台
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'users:logout' %}" class="list-group-item list-group-item-action text-danger">
+                        <i class="bi bi-box-arrow-right"></i> 退出登录
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> 编辑资料</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">{{ user_form.username.label }}</label>
+                                {{ user_form.username }}
+                                {% if user_form.username.errors %}
+                                <div class="text-danger small">{{ user_form.username.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">{{ user_form.email.label }}</label>
+                                {{ user_form.email }}
+                                {% if user_form.email.errors %}
+                                <div class="text-danger small">{{ user_form.email.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">{{ user_form.last_name.label }}</label>
+                                {{ user_form.last_name }}
+                                {% if user_form.last_name.errors %}
+                                <div class="text-danger small">{{ user_form.last_name.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">{{ user_form.first_name.label }}</label>
+                                {{ user_form.first_name }}
+                                {% if user_form.first_name.errors %}
+                                <div class="text-danger small">{{ user_form.first_name.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">{{ profile_form.phone.label }}</label>
+                                {{ profile_form.phone }}
+                                {% if profile_form.phone.errors %}
+                                <div class="text-danger small">{{ profile_form.phone.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">{{ profile_form.address.label }}</label>
+                                {{ profile_form.address }}
+                                {% if profile_form.address.errors %}
+                                <div class="text-danger small">{{ profile_form.address.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">{{ profile_form.avatar.label }}</label>
+                                {{ profile_form.avatar }}
+                                {% if profile_form.avatar.errors %}
+                                <div class="text-danger small">{{ profile_form.avatar.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{% url 'products:product_list' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x"></i> 取消
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg"></i> 保存修改
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> 账号信息</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <p class="text-muted mb-1">用户类型</p>
+                            <p class="mb-0">
+                                {% if user.profile.is_seller %}
+                                <span class="badge bg-primary">卖家账号</span>
+                                {% else %}
+                                <span class="badge bg-secondary">买家账号</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="text-muted mb-1">注册时间</p>
+                            <p class="mb-0">{{ user.date_joined|date:"Y-m-d H:i" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="text-muted mb-1">最后登录</p>
+                            <p class="mb-0">{{ user.last_login|date:"Y-m-d H:i" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="text-muted mb-1">账号状态</p>
+                            <p class="mb-0">
+                                {% if user.is_active %}
+                                <span class="badge bg-success">正常</span>
+                                {% else %}
+                                <span class="badge bg-danger">已禁用</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
