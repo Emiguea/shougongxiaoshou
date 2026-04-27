@@ -40,6 +40,7 @@
                                     </a>
                                 </h6>
                                 <p class="text-muted small mb-0">{{ product.category.name }}</p>
+                                <p class="text-muted small mb-0">库存提示：{{ product.stock }} 件</p>
                                 <p class="product-price mb-0">¥{{ item.price }}</p>
                             </div>
                             <div class="col-6 col-md-3 mt-3 mt-md-0">
@@ -50,7 +51,7 @@
                                             <i class="bi bi-dash"></i>
                                         </button>
                                         {{ item.update_quantity_form.quantity }}
-                                        <button type="button" class="btn btn-outline-secondary" onclick="increaseQuantity(this, {{ product.stock }})">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="increaseQuantity(this)">
                                             <i class="bi bi-plus"></i>
                                         </button>
                                         {{ item.update_quantity_form.override }}
@@ -145,12 +146,10 @@ function decreaseQuantity(button) {
     }
 }
 
-function increaseQuantity(button, maxStock) {
+function increaseQuantity(button) {
     var input = button.parentElement.querySelector('input[name="quantity"]');
     var currentValue = parseInt(input.value);
-    if (currentValue < maxStock) {
-        input.value = currentValue + 1;
-    }
+    input.value = currentValue + 1;
 }
 
 document.querySelectorAll('input[name="quantity"]').forEach(function(input) {

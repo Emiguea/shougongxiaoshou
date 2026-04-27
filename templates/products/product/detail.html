@@ -47,7 +47,7 @@
                     {% endif %}
                 </div>
                 <div class="mt-2">
-                    <span class="text-muted small">库存：{{ product.stock }} 件</span>
+                    <span class="text-muted small">库存提示：{{ product.stock }} 件</span>
                 </div>
             </div>
 
@@ -127,10 +127,7 @@
 function increaseQuantity() {
     var input = document.querySelector('input[name="quantity"]');
     var currentValue = parseInt(input.value);
-    var maxStock = {{ product.stock }};
-    if (currentValue < maxStock) {
-        input.value = currentValue + 1;
-    }
+    input.value = currentValue + 1;
 }
 
 function decreaseQuantity() {
@@ -142,7 +139,6 @@ function decreaseQuantity() {
 }
 
 document.querySelector('input[name="quantity"]').setAttribute('min', '1');
-document.querySelector('input[name="quantity"]').setAttribute('max', '{{ product.stock }}');
 document.querySelector('input[name="quantity"]').classList.add('form-control', 'text-center');
 </script>
 {% endblock %}
